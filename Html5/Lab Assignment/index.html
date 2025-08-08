@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>HTML5 Audio/Video, Canvas, and SVG</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      padding: 1rem;
+      background: aqua;
+      color: #222;
+      line-height: 1.4;
+    }
+
+    .media-section {
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+
+    .media-box {
+      background: white;
+      border-radius: 12px;
+      padding: 1rem;
+      box-shadow: 0 10px 30px -5px rgba(0,0,0,0.1);
+      flex: 1 1 300px;
+    }
+
+    h2 {
+      margin-top: 0;
+      font-size: 1.25rem;
+      border-bottom: 2px solid #ddd;
+      padding-bottom: 0.25rem;
+    }
+
+    video, audio {
+      width: 100%;
+      display: block;
+      border-radius: 6px;
+      margin-top: 0.5rem;
+    }
+
+    .shapes {
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .shape-box {
+      background: white;
+      border-radius: 12px;
+      padding: 1rem;
+      box-shadow: 0 10px 30px -5px rgba(0,0,0,0.1);
+      flex: 1 1 280px;
+    }
+
+    canvas, svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      margin-top: 0.5rem;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+
+    .note {
+      font-size: 0.9rem;
+      color: #555;
+      margin-top: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="media-section">
+    <div class="media-box">
+      <h2>Video (muted, loop, autoplay)</h2>
+
+      <!-- Replace src with an actual video file path or URL -->
+
+      <video muted loop autoplay playsinline controls>
+        <source src="video/b-VANA RASAM.mp4" type="video/mp4" />
+        Your browser does not support the video tag.
+      </video>
+      <p class="note">Video is muted, auto-plays, and loops. `playsinline` helps mobile devices avoid fullscreen. Controls included for fallback.</p>
+    </div>
+
+    <div class="media-box">
+      <h2>Audio (muted, loop, autoplay)</h2>
+      <audio muted loop autoplay controls>
+        <source src="sample-audio.mp3" type="audio/mpeg" />
+        Your browser does not support the audio element.
+      </audio>
+      <p class="note">Audio is set to autoplay, loop, and muted. Remove `muted` if you want it audible (some browsers restrict autoplay with sound).</p>
+    </div>
+  </div>
+
+  <div class="shapes">
+    <div class="shape-box">
+      <h2>Canvas Shape</h2>
+      <canvas id="myCanvas" width="300" height="200" aria-label="Canvas drawing of shapes"></canvas>
+      <p class="note">Drawn via JavaScript: filled rectangle, circle, and gradient.</p>
+    </div>
+
+    <div class="shape-box">
+      <h2>SVG Shape</h2>
+      <svg viewBox="0 0 300 200" aria-label="SVG shapes example">
+
+        <!-- Background rectangle with gradient -->
+
+        <defs>
+          <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#6a11cb" />
+            <stop offset="100%" stop-color="#2575fc" />
+          </linearGradient>
+        </defs>
+        <rect x="10" y="10" width="280" height="180" rx="20" fill="url(#grad)" />
+        <!-- Circle -->
+        <circle cx="150" cy="100" r="40" fill="rgba(255,255,255,0.7)" stroke="#fff" stroke-width="3"/>
+        <!-- Star path -->
+        <path d="M150 60 L163 105 L210 105 L170 130 L183 175 L150 150 L117 175 L130 130 L90 105 L137 105 Z"
+              fill="yellow" stroke="#e5c100" stroke-width="2"/>
+      </svg>
+      <p class="note">SVG with gradient background, circle, and a star-like path.</p>
+    </div>
+  </div>
+  <script>
+
+    // Canvas drawing
+    const canvas = document.getElementById('myCanvas');
+    const ctx = canvas.getContext('2d');
+
+    // Background gradient
+    const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+    grad.addColorStop(0, '#ff9a9e');
+    grad.addColorStop(1, '#fad0c4');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    // Rectangle
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
+    ctx.fillRect(40, 50, 100, 80);
+    ctx.strokeStyle = '#333';
+    ctx.lineWidth = 4;
+    ctx.strokeRect(40, 50, 100, 80);
+
+    // Circle
+    ctx.beginPath();
+    ctx.arc(220, 120, 40, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(0, 123, 255, 0.7)';
+    ctx.fill();
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = '#0056b3';
+    ctx.stroke();
+  </script>
+</body>
+</html>
